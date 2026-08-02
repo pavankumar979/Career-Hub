@@ -1,0 +1,20 @@
+const Resume = require("../models/Resume");
+
+exports.uploadResume = async (req, res) => {
+  try {
+    const resume = await Resume.create({
+      user: req.user.id,
+      fileName: req.file.filename,
+      filePath: req.file.path,
+    });
+
+    res.status(201).json({
+      message: "Resume Uploaded Successfully",
+      resume,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
